@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<title>Temporada 2027</title>
+<style>
+:root{
+  --bg:#F5F7FB;--surf:#fff;--surf2:#EEF2F8;--ink:#0F1B2D;--muted:#566275;--faint:#8793A5;--line:#E3E8F0;
+  --blue:#2477BE;--bio:#3090D5;--shadow:0 1px 2px rgba(15,27,45,.05),0 6px 18px rgba(15,27,45,.06);--r:18px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0B1220;--surf:#141C2E;--surf2:#1C2640;--ink:#EAF0FA;--muted:#9AA8C0;--faint:#6F7D96;--line:#26314A;
+  --blue:#5BB0F0;--bio:#4FB0F2;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next","SF Pro Text",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+.top{padding:22px 0 6px}
+.back{display:inline-block;font-size:12.5px;font-weight:600;color:var(--blue);text-decoration:none;background:var(--surf);border:1px solid var(--line);padding:7px 12px;border-radius:999px;box-shadow:var(--shadow)}
+h1{margin-top:16px;font-size:clamp(32px,8vw,46px);line-height:1;letter-spacing:-.025em;font-weight:700}
+h1 span{color:var(--bio)}
+.sub{margin-top:8px;color:var(--muted);font-size:14.5px}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:10px 0;margin:10px 0 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs button{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:999px;font-weight:800;font-size:13.5px;color:var(--muted);border:1px solid var(--line);background:var(--surf);white-space:nowrap}
+.tabs button i{width:14px;height:14px;border-radius:5px;flex:none}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chips button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surf);font-size:13px;font-weight:700;color:var(--muted)}
+.chips button b{color:var(--faint);font-weight:700;margin-left:3px}
+.chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips button[aria-pressed="true"] b{color:#ffffffcc}
+.chips button:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.cell{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--surf2);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;padding:0}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell .meta{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;background:linear-gradient(transparent,rgba(5,10,20,.85));color:#fff;font-size:11px;font-weight:700;line-height:1.25}
+.cell .meta b{display:block;font-size:13px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+/* hoja */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(5,10,20,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:520px;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:10px 16px calc(24px + env(safe-area-inset-bottom));box-shadow:var(--shadow)}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nav button{width:40px;height:40px;border-radius:50%;background:var(--surf);border:1px solid var(--line);font-size:20px;font-weight:700}
+.nav button:disabled{opacity:.3}
+.nav .pos{font-size:12.5px;color:var(--muted);font-weight:700}
+.nav .x{font-size:16px}
+video{display:block;width:100%;max-height:58dvh;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:14px;margin:0 auto}
+.sheet h2{margin-top:14px;font-size:21px;line-height:1.2;letter-spacing:-.01em}
+.when{margin-top:4px;color:var(--muted);font-size:14px;font-weight:600}
+.cap{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surf)}
+.caphead{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--surf2);font-size:12.5px;font-weight:700;color:var(--muted)}
+.caphead button{color:var(--blue);font-weight:700;font-size:12.5px;padding:2px 4px}
+.cap pre{white-space:pre-wrap;word-break:break-word;font:14px/1.55 "Avenir Next","SF Pro Text",system-ui,sans-serif;padding:12px;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:70}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="https://mdusa11.github.io/dusa-plan/">← Volver al plan</a>
+    <h1>Temporada <span>2027</span></h1>
+    <p class="sub" id="sub">Videos 3D, portadas y textos por marca.</p>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Marcas"></nav>
+  <div class="chips" id="chips" role="group" aria-label="Mes"></div>
+  <main class="grid" id="grid"></main>
+</div>
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Video"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const BR = [['dusa','Dusa','linear-gradient(135deg,#3090D5,#8FD0FF)'],['bk','Blokku','linear-gradient(135deg,#4EA1FF,#FF5D8F)'],['cg','Cumplegratis','linear-gradient(135deg,#5b7cff,#ffd23f)']];
+const MES = [['2026-12','Dic'],['2027-01','Ene'],['2027-02','Feb'],['2027-03','Mar'],['2027-04','Abr'],['piloto','Piloto']];
+const MN = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const NET = {instagram:'Instagram',tiktok:'TikTok',youtube:'Título de YouTube'};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+let DATA = [], tab = ls.get('t27tab'), mes = ls.get('t27mes'), list = [], idx = -1;
+if (!BR.some(b => b[0] === tab)) tab = 'dusa';
+if (!MES.some(m => m[0] === mes)) mes = '2026-12';
+
+const short = it => it.fecha ? `${+it.fecha.slice(8)} ${MN[+it.fecha.slice(5,7)-1]}` : it.nn;
+const when = it => it.fecha ? `${it.dia} ${short(it)} · ${it.hora}` : 'Piloto';
+
+function drawNav() {
+  $('#tabs').innerHTML = BR.map(([id,n,g]) => `<button data-tab="${id}" aria-pressed="${id===tab}"><i style="background:${g}"></i>${n}</button>`).join('');
+  $('#chips').innerHTML = MES.map(([k,n]) => { const c = DATA.filter(d => d.marca===tab && d.mes===k).length;
+    return `<button data-mes="${k}" aria-pressed="${k===mes}" ${c?'':'disabled'}>${n}<b>${c}</b></button>`; }).join('');
+}
+function drawGrid() {
+  drawNav();
+  list = DATA.filter(d => d.marca===tab && d.mes===mes);
+  $('#grid').innerHTML = list.length ? list.map((it,i) => `<button class="cell" data-i="${i}" aria-label="${esc(it.titulo)}"><img src="${it.portada}" alt="" loading="lazy" decoding="async"><span class="meta"><b>${it.fecha ? short(it) : 'Piloto'}</b>${it.fecha ? `${esc(it.dia)} · ${it.hora}` : esc(it.nn)}</span></button>`).join('') : '<p class="empty">Sin videos aquí.</p>';
+  if (!list.length) $('#grid').style.display = 'block'; else $('#grid').style.display = '';
+}
+function open(i) {
+  if (i < 0 || i >= list.length) return;
+  idx = i; const it = list[i];
+  $('#sheet').innerHTML = `<div class="grab"></div>
+    <div class="nav"><button data-nav="-1" aria-label="Anterior" ${i===0?'disabled':''}>‹</button><span class="pos">${i+1} de ${list.length}</span><button data-nav="1" aria-label="Siguiente" ${i===list.length-1?'disabled':''}>›</button><button class="x" data-close aria-label="Cerrar">✕</button></div>
+    <video src="${it.video}" poster="${it.portada}" controls playsinline preload="metadata"></video>
+    <h2>${esc(it.titulo)}</h2><p class="when">${esc(it.marcaNombre)} · ${esc(when(it))}</p>` +
+    Object.entries(it.textos).map(([k,v]) => `<div class="cap"><div class="caphead"><span>${NET[k]||k}</span><button data-copy="${k}">Copiar</button></div><pre>${esc(v)}</pre></div>`).join('');
+  $('#scrim').hidden = false; document.body.style.overflow = 'hidden'; $('#sheet').scrollTop = 0;
+}
+function close() {
+  const v = $('#sheet video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+  $('#scrim').hidden = true; $('#sheet').innerHTML = ''; document.body.style.overflow = ''; idx = -1;
+}
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1600); }
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch {} a.remove(); }
+  toast('Copiado');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab],[data-mes],[data-i],[data-nav],[data-close],[data-copy]');
+  if (!t) { if (e.target.id === 'scrim') close(); return; }
+  if (t.dataset.tab) { tab = t.dataset.tab; ls.set('t27tab', tab);
+    if (!DATA.some(d => d.marca===tab && d.mes===mes)) mes = (MES.find(m => DATA.some(d => d.marca===tab && d.mes===m[0])) || MES[0])[0];
+    ls.set('t27mes', mes); drawGrid(); }
+  else if (t.dataset.mes) { mes = t.dataset.mes; ls.set('t27mes', mes); drawGrid(); }
+  else if (t.dataset.i) open(+t.dataset.i);
+  else if (t.dataset.nav) open(idx + +t.dataset.nav);
+  else if (t.hasAttribute('data-close')) close();
+  else if (t.dataset.copy) copy(list[idx].textos[t.dataset.copy]);
+});
+addEventListener('keydown', e => { if (idx < 0) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') open(idx-1); else if (e.key === 'ArrowRight') open(idx+1); });
+let sx = 0, sy = 0;
+$('#sheet').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+$('#sheet').addEventListener('touchend', e => {
+  if (e.target.closest('video,pre')) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) open(idx + (dx < 0 ? 1 : -1));
+}, {passive:true});
+fetch('data.json').then(r => r.json()).then(d => { DATA = d; $('#sub').textContent = `${d.length} videos 3D, portadas y textos por marca.`; drawGrid(); })
+  .catch(() => { $('#grid').innerHTML = '<p class="empty">No se pudo cargar data.json.</p>'; });
+drawNav();
+</script>
+</body>
+</html>
